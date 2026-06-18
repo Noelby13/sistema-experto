@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String?
+  name      String
+  role      String   @default("CLIENTE") // CLIENTE, ADMIN
+  tickets   Ticket[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // refrigeradoras, lavadoras, televisores, cocinas, microondas, aires_acondicionados
+  brand       String
+  tickets     Ticket[]
+  createdAt   DateTime @default(now())
+}
+
+model Ticket {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  productId       String?
+  product         Product? @relation(fields: [productId], references: [id])
+  status          String   @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED, CLOSED
+  classification  String?  // Garantía, Soporte técnico, etc.
+  priority        String?  // CRITICA, ALTA, MEDIA, BAJA
+  priorityScore   Int      @default(0)
+  isAutoResponded Boolean  @default(false)
+  messages        Message[]
+  decisions       DecisionHistory[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id])
+  sender    String   // CLIENT, SYSTEM, ADMIN
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model DecisionHistory {
+  id           String   @id @default(cuid())
+  ticketId     String
+  ticket       Ticket   @relation(fields: [ticketId], references: [id])
+  action       String   // CLASSIFICATION, PRIORITIZATION, AUTO_RESPONSE
+  reason       String   // Explicación de las reglas aplicadas y puntajes
+  rulesApplied String   // JSON con IDs de reglas
+  createdAt    DateTime @default(now())
+}

@@ -2,20 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #F4F7F9; /* Blanco Institucional */
+    --foreground: #011E36;
+    
+    --card: #ffffff;
+    --card-foreground: #011E36;
+    
+    --popover: #ffffff;
+    --popover-foreground: #011E36;
+    
+    --primary: #025490; /* Azul Institucional */
+    --primary-foreground: #ffffff;
+    
+    --secondary: #CCAE7A; /* Dorado Institucional */
+    --secondary-foreground: #ffffff;
+    
+    --muted: #e2e8f0;
+    --muted-foreground: #64748b;
+    
+    --accent: #CCAE7A; /* Dorado Institucional */
+    --accent-foreground: #ffffff;
+    
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    
+    --border: #cbd5e1;
+    --input: #cbd5e1;
+    --ring: #025490;
+    
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: #011E36;
+    --foreground: #F4F7F9; /* Blanco Institucional */
+    
+    --card: #023154;
+    --card-foreground: #F4F7F9;
+    
+    --popover: #023154;
+    --popover-foreground: #F4F7F9;
+    
+    --primary: #025490; /* Azul Institucional */
+    --primary-foreground: #ffffff;
+    
+    --secondary: #CCAE7A; /* Dorado Institucional */
+    --secondary-foreground: #ffffff;
+    
+    --muted: #022a47;
+    --muted-foreground: #94a3b8;
+    
+    --accent: #CCAE7A; /* Dorado Institucional */
+    --accent-foreground: #ffffff;
+    
+    --destructive: #7f1d1d;
+    --destructive-foreground: #ffffff;
+    
+    --border: #023154;
+    --input: #023154;
+    --ring: #CCAE7A;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer utilities {
+  /* Reglas de Marca: Padding equivalente al isotipo */
+  .uncsm-logo-container {
+    padding: 2rem; /* Área de protección */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Fondos permitidos para el logo */
+  .uncsm-logo-bg-primary {
+    background-color: var(--primary);
+  }
+  .uncsm-logo-bg-secondary {
+    background-color: var(--secondary);
+  }
+  .uncsm-logo-bg-white {
+    background-color: #ffffff;
+  }
+
+  /* Tipografía secundaria/alternativa */
+  .font-secondary {
+    font-family: Calibri, Helvetica, sans-serif;
+  }
 }
